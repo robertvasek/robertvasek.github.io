@@ -1,257 +1,269 @@
+import Navbar from '@/components/layout/Navbar'
+import Footer from '@/components/layout/Footer'
+import SceneArt from '@/components/common/SceneArt'
+import { useScrollChapters } from '@/hooks/useScrollChapters'
+import { LANGUAGES, PERSONAL } from '@/lib/constants'
 import {
-  PERSONAL,
-  TECH_STACK,
-  EXPERIENCE,
-  CERTIFICATIONS,
-  LANGUAGES,
-} from '@/lib/constants'
-import avatar from '@/assets/images/avatar.jpg'
+  BANK_PROJECTS,
+  CHAPTERS,
+  EARLIER_ROLES,
+  EDUCATION,
+  SKILLS,
+  TECHNICAL_CREDENTIALS,
+} from '@/lib/cv'
 import styles from './Home.module.css'
 
-export default function Home() {
+function Intro() {
   return (
-    <div className={styles.page}>
+    <>
+      <p className={styles.location}>
+        <span />
+        Brno, Czechia
+      </p>
+      <h1 id="title-home" className={styles.name}>
+        Robert <span>Vašek</span>
+      </h1>
+      <p className={styles.role}>Full-stack AI engineer</p>
+      <p className={styles.introLead}>
+        I build AI applications for banks and work on tools that help engineers investigate software
+        performance.
+      </p>
+      <div className={styles.actions}>
+        <a href="#experience" className={styles.primary}>
+          Explore my work <span aria-hidden="true">↓</span>
+        </a>
+        <a href={PERSONAL.github} className={styles.secondary}>
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </>
+  )
+}
 
-      {/* ════════════════════════════════════════
-          HERO
-      ════════════════════════════════════════ */}
-      <section className={styles.hero} id="home">
-        <div className={styles.glow1} aria-hidden="true" />
-        <div className={styles.glow2} aria-hidden="true" />
-
-        <div className="container">
-          <div className={styles.heroLayout}>
-
-            {/* ── Left: text ── */}
-            <div className={styles.heroInner}>
-              <span className={styles.badge}>Based in Brno. Deployed worldwide.</span>
-
-              <h1 className={styles.heroName}>
-                Hi, I'm <span>{PERSONAL.name}</span>
-              </h1>
-
-              <p className={styles.heroRole}>$ fullstack-developer --focus ai,web</p>
-
-              <pre className={styles.codeSnippet}>
-                <code>
-                  <span className={styles.kw}>const</span>{' '}
-                  <span className={styles.fn}>dev</span> = {'{'}
-                  {'\n'}{'  '}stack:{' '}
-                  <span className={styles.str}>['Python', 'React', 'TypeScript', 'Node.js']</span>
-                  {',\n'}{'  '}ai:{' '}
-                  <span className={styles.str}>['RAG', 'LLMs', 'GenAI']</span>
-                  {',\n'}{'  '}cloud:{' '}
-                  <span className={styles.str}>'AWS'</span>
-                  {',\n'}{'  '}
-                  <span className={styles.cm}>// always learning...</span>
-                  {'\n'}{'}'}
-                </code>
-              </pre>
-
-              <p className={styles.heroSub}>{PERSONAL.subline}</p>
-
-              <div className={styles.heroCta}>
-                <a href="#experience" className={styles.btnPrimary}>
-                  See my work ↓
-                </a>
-                <a
-                  href={PERSONAL.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.btnOutline}
-                >
-                  GitHub ↗
-                </a>
-              </div>
+function Banking() {
+  return (
+    <>
+      <h2 id="title-experience">Banking AI</h2>
+      <p className={styles.meta}>
+        Full-stack AI engineer at DataSentics <span>Dec 2025 – Present</span>
+      </p>
+      <ul className={styles.entries}>
+        {BANK_PROJECTS.map((project) => (
+          <li key={project.name}>
+            <div className={styles.entryHeading}>
+              <h3>{project.name}</h3>
+              <span>{project.client}</span>
             </div>
+            <p>{project.description}</p>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
 
-            {/* ── Right: photo ── */}
-            <div className={styles.avatarWrap} aria-hidden="true">
-              <div className={styles.avatarRing}>
-                <img
-                  src={avatar}
-                  alt="Robert Vašek"
-                  className={styles.avatar}
-                  width={340}
-                  height={340}
-                />
-              </div>
-            </div>
+function Arkona() {
+  return (
+    <>
+      <h2 id="title-arkona">Arkona Studio</h2>
+      <p className={styles.meta}>Open-source project with Red Hat Research</p>
+      <p className={styles.lead}>
+        A TypeScript library for comparing performance profiles and investigating regressions.
+      </p>
+      <p className={styles.bodyText}>
+        I’m designing a shared call-tree model and a folded-stack importer. That gives linked flame
+        graphs the same profiling data so engineers can trace what changed between runs.
+      </p>
+    </>
+  )
+}
 
+function Career() {
+  return (
+    <>
+      <h2 id="title-career">Experience</h2>
+      <ul className={styles.entries}>
+        <li>
+          <div className={styles.entryHeading}>
+            <h3>Red Hat</h3>
+            <span>Oct 2024 – Present</span>
           </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════
-          ABOUT
-      ════════════════════════════════════════ */}
-      <section className={styles.section} id="about">
-        <div className="container">
-          <p className={styles.sectionLabel}>About me</p>
-          <div className={styles.aboutGrid}>
-            <div className={styles.aboutText}>
-              <h2 className={styles.sectionTitle}>Fullstack dev with an AI edge.</h2>
-              <p>
-                I'm <strong>Robert Vašek</strong> — a fullstack developer based in{' '}
-                <strong>Brno, Czechia</strong> with 4+ years of experience building
-                web applications from the ground up.
-              </p>
-              <p>
-                My current focus is <strong>AI-powered products</strong>: RAG pipelines,
-                GenAI chatbots, and LLM integrations — while keeping my frontend skills sharp
-                at <strong>Red Hat</strong>.
-              </p>
-              <p>
-                I care about <strong>clean architecture, developer experience</strong>, and
-                shipping things that actually work.
-              </p>
-            </div>
-
-            <div className={styles.statGrid}>
-              {[
-                { number: '4+',  label: 'Years of experience' },
-                { number: '3',   label: 'Companies right now' },
-                { number: '2',   label: 'AI products shipped' },
-                { number: '∞',   label: 'Coffee consumed' },
-              ].map((stat) => (
-                <div key={stat.label} className={styles.statCard}>
-                  <span className={styles.statNumber}>{stat.number}</span>
-                  <span className={styles.statLabel}>{stat.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════
-          TECH STACK
-      ════════════════════════════════════════ */}
-      <section className={`${styles.section} ${styles.stackSection}`} id="stack">
-        <div className="container">
-          <div className={styles.stackHeader}>
-            <p className={styles.sectionLabel}>Tech stack</p>
-            <h2 className={styles.sectionTitle}>Tools I work with</h2>
-          </div>
-          <div className={styles.stackGrid}>
-            {TECH_STACK.map((tech) => (
-              <div key={tech.name} className={styles.techCard}>
-                <span className={styles.techIcon}>{tech.icon}</span>
-                <span className={styles.techName}>{tech.name}</span>
-                <span className={styles.techCategory}>{tech.category}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════
-          EXPERIENCE
-      ════════════════════════════════════════ */}
-      <section className={styles.section} id="experience">
-        <div className="container">
-          <p className={styles.sectionLabel}>Career</p>
-          <h2 className={styles.sectionTitle}>Experience</h2>
-          <p className={styles.sectionDesc}>
-            Full-time positions across product companies, a global enterprise, and AI consultancy.
+          <p className={styles.position}>Frontend developer, part-time</p>
+          <p>
+            I redesigned{' '}
+            <a className={styles.textLink} href="https://is.muni.cz/th/ozbbj/">
+              Perun’s profiling reports
+            </a>{' '}
+            with the kernel performance team, implementing a Python and Jinja template with linked
+            flame graphs.
           </p>
-
-          <ol className={styles.timeline}>
-            {EXPERIENCE.map((job, i) => (
-              <li key={`${job.company}-${i}`} className={styles.timelineItem}>
-                <div className={`${styles.dot} ${job.current ? styles.dotCurrent : ''}`}>
-                  <div className={styles.dotInner} />
-                </div>
-
-                <div className={styles.jobCard}>
-                  <div className={styles.jobHeader}>
-                    <span className={styles.jobCompany}>{job.company}</span>
-                    {job.current && (
-                      <span className={styles.currentBadge}>● Current</span>
-                    )}
-                  </div>
-                  <p className={styles.jobRole}>{job.role}</p>
-                  <p className={styles.jobMeta}>
-                    {job.period} · {job.location}
-                  </p>
-                  {job.highlights.length > 0 && (
-                    <ul className={styles.highlights}>
-                      {job.highlights.map((h) => (
-                        <li key={h}>{h}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+        </li>
+        <li>
+          <div className={styles.entryHeading}>
+            <h3>EURO NÁŘADÍ</h3>
+            <span>Jun 2022 – Nov 2025</span>
+          </div>
+          <ul className={styles.roles}>
+            {EARLIER_ROLES.map(({ role, period, stack }) => (
+              <li key={role}>
+                <p>
+                  <strong>{role}</strong> <span>{period}</span>
+                </p>
+                <p>{stack}</p>
               </li>
             ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════
-          CERTS + LANGUAGES
-      ════════════════════════════════════════ */}
-      <section className={styles.section}>
-        <div className="container">
-          <div className={styles.twoCol}>
-            <div>
-              <p className={styles.sectionLabel}>Credentials</p>
-              <h2 className={styles.sectionTitle}>Certifications</h2>
-              <ul className={styles.cardList}>
-                {CERTIFICATIONS.map((cert) => (
-                  <li key={cert.name} className={styles.cardItem}>
-                    <span className={styles.cardItemIcon}>{cert.icon}</span>
-                    {cert.name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className={styles.sectionLabel}>Communication</p>
-              <h2 className={styles.sectionTitle}>Languages</h2>
-              <ul className={styles.cardList}>
-                {LANGUAGES.map((lang) => (
-                  <li key={lang.name} className={styles.cardItem}>
-                    <span className={styles.cardItemIcon}>🌐</span>
-                    <span>
-                      <strong>{lang.name}</strong>
-                      <span className={styles.langLevel}> — {lang.level}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          </ul>
+        </li>
+        <li>
+          <div className={styles.entryHeading}>
+            <h3>4fin Better together</h3>
+            <span>Oct 2024 – Present</span>
           </div>
-        </div>
-      </section>
+          <p>Portfolio manager and consultant, self-employed</p>
+        </li>
+      </ul>
+    </>
+  )
+}
 
-      {/* ════════════════════════════════════════
-          CONTACT CTA
-      ════════════════════════════════════════ */}
-      <section className={styles.ctaBanner} id="contact">
-        <div className={styles.ctaGlow} aria-hidden="true" />
-        <div className="container">
-          <h2>Let's build something great.</h2>
-          <p>
-            Open to fullstack, AI engineering, and consulting engagements.
-          </p>
-          <div className={styles.ctaButtons}>
-            <a href={`mailto:${PERSONAL.email}`} className={styles.btnPrimary}>
-              {PERSONAL.email}
-            </a>
-            <a
-              href={PERSONAL.linkedIn}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.btnOutline}
-            >
-              LinkedIn ↗
-            </a>
+function Credentials() {
+  return (
+    <>
+      <h2 id="title-certifications">Certifications</h2>
+      <ul className={styles.entries}>
+        {TECHNICAL_CREDENTIALS.map(({ title, date, description, credential, details }) => (
+          <li key={title}>
+            <div className={styles.entryHeading}>
+              <h3>{title}</h3>
+              <span>{date}</span>
+            </div>
+            <p>{description}</p>
+            <div className={styles.credentialLinks}>
+              <a
+                className={styles.textLink}
+                href={credential}
+                aria-label={`View ${title} credential`}
+              >
+                View credential <span aria-hidden="true">↗</span>
+              </a>
+              <a className={styles.textLink} href={details} aria-label={`See what ${title} covers`}>
+                What it covers <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+function Education() {
+  return (
+    <>
+      <h2 id="title-stack">Education &amp; skills</h2>
+      <ul className={styles.entries}>
+        {EDUCATION.map(({ school, degree, period }) => (
+          <li key={degree}>
+            <div className={styles.entryHeading}>
+              <h3>{school}</h3>
+              <span>{period}</span>
+            </div>
+            <p>{degree}</p>
+          </li>
+        ))}
+      </ul>
+      <dl className={styles.skillList}>
+        {SKILLS.map(({ label, tools }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{tools}</dd>
           </div>
-        </div>
-      </section>
+        ))}
+      </dl>
+    </>
+  )
+}
 
+function Contact() {
+  return (
+    <>
+      <h2 id="title-contact">Get in touch</h2>
+      <p className={styles.lead}>Email me or find me on LinkedIn and GitHub.</p>
+      <div className={styles.contactLinks}>
+        <a href={`mailto:${PERSONAL.email}`} className={styles.contactEmail}>
+          {PERSONAL.email} <span aria-hidden="true">↗</span>
+        </a>
+        <a href={PERSONAL.linkedIn} className={styles.textLink}>
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+        <a href={PERSONAL.github} className={styles.textLink}>
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <dl className={styles.skillList}>
+        {LANGUAGES.map(({ name, level }) => (
+          <div key={name}>
+            <dt>{name}</dt>
+            <dd>{level}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  )
+}
+
+const CONTENT = {
+  home: Intro,
+  experience: Banking,
+  arkona: Arkona,
+  career: Career,
+  certifications: Credentials,
+  stack: Education,
+  contact: Contact,
+}
+
+export default function Home() {
+  const { storyRef, motion, active } = useScrollChapters()
+
+  return (
+    <div ref={storyRef} className={styles.story} data-motion={motion}>
+      <div className={styles.stage}>
+        <Navbar active={motion ? CHAPTERS[active].id : undefined} />
+        <main className={styles.scenes} id="cv-content" tabIndex={-1}>
+          {CHAPTERS.map(({ id }, index) => {
+            const Content = CONTENT[id]
+
+            return (
+              <section
+                key={id}
+                id={motion ? undefined : id}
+                className={styles.scene}
+                data-scene={id}
+                aria-labelledby={`title-${id}`}
+                inert={motion && index !== active}
+              >
+                {id === 'home' && !motion && <span id="about" className={styles.legacyAnchor} />}
+                <div className={styles.copy}>
+                  <Content />
+                </div>
+                <div className={styles.art}>
+                  <SceneArt chapter={id} />
+                </div>
+              </section>
+            )
+          })}
+        </main>
+        <Footer active={active} motion={motion} />
+      </div>
+      {motion && (
+        <div className={styles.track} aria-hidden="true">
+          {CHAPTERS.map(({ id }) => (
+            <div key={id} id={id} data-scroll-stop>
+              {id === 'home' && <span id="about" />}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

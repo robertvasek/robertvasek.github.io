@@ -1,0 +1,195 @@
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  justify-self: center;
+  width: min(100%, 34rem);
+  aspect-ratio: 1.04;
+  margin: 0;
+  overflow: clip;
+  border: 1px solid #293469;
+  border-radius: 0.9rem;
+  color: #7688dc;
+  background-color: #1a2454;
+  background-image:
+    radial-gradient(ellipse at 49% 49%, #293983, transparent 76%),
+    linear-gradient(#91a6fa22 1px, transparent 1px),
+    linear-gradient(90deg, #91a6fa22 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    1.7rem 1.7rem,
+    1.7rem 1.7rem;
+  background-position: center;
+}
+
+.frame[data-art='home'] {
+  background-color: #dce5fc;
+  border-color: #cbd6f0;
+  color: #5368bc;
+  background-image:
+    radial-gradient(ellipse at 48% 48%, #edf1ff, transparent 75%),
+    linear-gradient(#4e65ad24 1px, transparent 1px),
+    linear-gradient(90deg, #4e65ad24 1px, transparent 1px);
+}
+
+.frame[data-art='arkona'] {
+  background-color: #261e2d;
+  border-color: #493743;
+  color: #9e6d6c;
+  background-image:
+    radial-gradient(ellipse at 51% 47%, #54313d, transparent 73%),
+    linear-gradient(#c17e7528 1px, transparent 1px),
+    linear-gradient(90deg, #c17e7528 1px, transparent 1px);
+}
+
+.frame[data-art='certifications'] {
+  background-color: #202952;
+  color: #95a9fc;
+}
+
+.corners {
+  position: absolute;
+  z-index: 1;
+  inset: clamp(0.65rem, 2.4vw, 1.65rem);
+  pointer-events: none;
+  opacity: 0.85;
+  background:
+    linear-gradient(currentColor, currentColor) top left / 14px 1px,
+    linear-gradient(currentColor, currentColor) top left / 1px 14px,
+    linear-gradient(currentColor, currentColor) top right / 14px 1px,
+    linear-gradient(currentColor, currentColor) top right / 1px 14px,
+    linear-gradient(currentColor, currentColor) bottom left / 14px 1px,
+    linear-gradient(currentColor, currentColor) bottom left / 1px 14px,
+    linear-gradient(currentColor, currentColor) bottom right / 14px 1px,
+    linear-gradient(currentColor, currentColor) bottom right / 1px 14px;
+  background-repeat: no-repeat;
+}
+
+.orbit {
+  position: absolute;
+  width: 88%;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.subject {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+
+:global([data-motion='true']) .subject {
+  transform: perspective(880px) translate3d(var(--art-offset, 0), 0, 0)
+    rotateY(var(--art-turn, 0deg)) rotateZ(var(--art-tilt, 0deg)) scale(var(--art-scale, 1));
+  backface-visibility: hidden;
+}
+
+.portrait {
+  width: 63%;
+  height: auto;
+  max-height: 81%;
+  position: absolute;
+  aspect-ratio: 0.88;
+  object-fit: cover;
+  object-position: center 38%;
+  border-radius: 0.4rem;
+  border: 1px solid #bac8ec;
+  outline: 1px solid #5b71bf80;
+  outline-offset: 0.8rem;
+  box-shadow: 0.65rem 0.65rem 0 #556bc62e;
+}
+
+.diagram {
+  width: 88%;
+  max-height: 91%;
+}
+
+.svgMain,
+.svgLabel,
+.svgSmallDark {
+  font-family: var(--font-display);
+  text-anchor: middle;
+}
+
+.svgMain {
+  font-size: 23px;
+  font-weight: 700;
+  fill: #202c65;
+}
+
+.svgLabel {
+  font-size: 15px;
+  font-weight: 600;
+  fill: #f1f3ff;
+}
+
+.svgSmallDark {
+  font-size: 13px;
+  font-weight: 600;
+  fill: #45508a;
+}
+
+.arkonaMark {
+  width: 66%;
+  filter: drop-shadow(0 1.15rem 1rem #170e1855);
+}
+
+.credentialMark {
+  width: 65%;
+  filter: drop-shadow(0 1rem 1.4rem #10173788);
+}
+
+@media (min-width: 62.5rem) and (max-height: 49rem) {
+  .frame {
+    width: min(100%, 30rem);
+  }
+}
+
+@media (max-width: 44rem) {
+  .frame {
+    aspect-ratio: 1.24;
+  }
+  .frame[data-art='home'] {
+    aspect-ratio: 1.06;
+  }
+  .portrait {
+    width: 59%;
+  }
+  .diagram {
+    width: 79%;
+  }
+  .arkonaMark,
+  .credentialMark {
+    width: 56%;
+  }
+}
+
+@keyframes reveal-emblem {
+  from {
+    opacity: 0;
+    transform: perspective(760px) rotateY(88deg) rotateZ(9deg) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(760px) rotateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-motion='false']) .frame:is([data-art='arkona'], [data-art='certifications']) {
+      view-timeline-name: --emblem-visibility;
+      view-timeline-axis: block;
+    }
+
+    :global([data-motion='false'])
+      .frame:is([data-art='arkona'], [data-art='certifications'])
+      .subject {
+      animation: reveal-emblem linear both;
+      animation-timeline: --emblem-visibility;
+      animation-range: entry 4% entry 82%;
+    }
+  }
+}
